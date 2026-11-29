@@ -1,15 +1,19 @@
 /**
- * NetRumah Fiber - Hotspot Captive Portal & Sales Engine
- * Version: 3.0.0 (Voucher-Only Mobile-First)
- * - Single-step Voucher Login for Captive Portal (Android / iOS CNA)
+ * Garuda Akses Nusantara - Hotspot Captive Portal & Sales Engine
+ * Version: 3.5.0
+ * Features:
+ * - Garuda Akses Nusantara Theme & Branding
+ * - Single-step Voucher Login for Captive Portal
  * - Live Demo Sandbox Mode (Zero Router Dependency)
- * - Interactive Monthly Home Fiber Package Order & QRIS Simulation
+ * - Automatic Address Hiding for Vouchers (Only Name & WA required)
+ * - Instant Voucher Generation on Successful Payment
+ * - Owner Sales Notification (WhatsApp Dispatch)
  */
 
 const CONFIG = {
-  brandName: "NetRumah Fiber",
+  brandName: "Garuda Akses Nusantara",
   csWhatsApp: "6281234567890", // Ganti dengan nomor WhatsApp aktif admin Anda
-  demoVoucher: "DEMO123"
+  demoVoucher: "GAN123"
 };
 
 let currentOrder = null;
@@ -34,7 +38,6 @@ function initEnvironment() {
   const loginForm = document.getElementById("login-form");
   const actionAttr = loginForm ? loginForm.getAttribute("action") : "";
   
-  // Jika action masih mengandung '$(' atau di domain github/vercel/localhost -> Mode Sandbox Demo
   const isDemo = !actionAttr || actionAttr.includes("$(") || actionAttr === "#" ||
     window.location.protocol === "file:" ||
     window.location.hostname === "localhost" ||
@@ -47,7 +50,7 @@ function initEnvironment() {
 
   if (isDemo && demoBanner) {
     demoBanner.classList.remove("hidden");
-    console.info("%c[NetRumah] Mode Sandbox Demo Aktif di Browser.", "color: #10b981; font-weight: bold;");
+    console.info("%c[Garuda Akses Nusantara] Mode Sandbox Demo Aktif.", "color: #dc2626; font-weight: bold;");
   } else if (demoBanner) {
     demoBanner.classList.add("hidden");
   }
@@ -79,17 +82,23 @@ function initVoucherForm() {
     }
 
     if (window.IS_DEMO_MODE) {
-      e.preventDefault(); // Tangkap submit di mode demo
+      e.preventDefault();
 
       if (!voucher) {
         showError("Silakan ketik atau tempel kode voucher Anda.");
         return;
       }
 
-      // Validasi voucher demo
-      if (voucher === "DEMO" || voucher === "DEMO123" || voucher === "VOUCHER" || voucher === "GUEST123" || voucher.startsWith("PROMO")) {
+      // Validasi voucher demo (termasuk yang digenerate oleh checkout)
+      if (
+        voucher === "GAN123" ||
+        voucher === "DEMO" ||
+        voucher === "DEMO123" ||
+        voucher.startsWith("GAN-") ||
+        voucher.startsWith("PROMO")
+      ) {
         hideError();
-        showToast("Voucher Valid! Mengaktifkan sesi hotspot...", "success");
+        showToast("Voucher Garuda Valid! Mengaktifkan sesi hotspot...", "success");
         setTimeout(() => {
           showSimulatedStatusModal(voucher);
         }, 500);
@@ -113,7 +122,7 @@ function initVoucherForm() {
 }
 
 /**
- * 3. Tombol Paste dari Clipboard (Memudahkan Pengguna HP)
+ * 3. Tombol Paste dari Clipboard
  */
 function initPasteVoucher() {
   const btnPaste = document.getElementById("btn-paste-voucher");
@@ -131,7 +140,7 @@ function initPasteVoucher() {
           }
         }
       } catch (err) {
-        // Fallback jika permission browser ditolak
+        // Fallback
       }
       usernameInput.focus();
       showToast("Silakan tempel (paste) kode voucher ke dalam kotak.", "success");
@@ -215,13 +224,16 @@ function showSimulatedStatusModal(voucherCode) {
 }
 
 /**
- * 6. Interactive Monthly Package & Voucher Order Flow
+ * 6. Order Flow (Voucher vs Paket Rumah)
  */
 function initOrderFlow() {
   const orderModal = document.getElementById("order-modal");
   const orderButtons = document.querySelectorAll(".btn-order-package");
   const modalClose = document.getElementById("close-order-modal");
   const orderForm = document.getElementById("order-form");
+  const addressGroup = document.getElementById("address-field-group");
+  const addressInput = document.getElementById("cust-address");
+  const modalTitle = document.getElementById("order-modal-title");
 
   const stepForm = document.getElementById("order-step-form");
   const stepQris = document.getElementById("order-step-qris");
@@ -233,20 +245,37 @@ function initOrderFlow() {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       const pkgName = btn.getAttribute("data-package");
-      const pkgPrice = parseInt(btn.getAttribute("data-price"), 10) || 150000;
+      const pkgPrice = parseInt(btn.getAttribute("data-price"), 10) || 5000;
       const pkgSpeed = btn.getAttribute("data-speed") || "10 Mbps";
+
+      // Cek apakah produk yang dibeli adalah VOUCHER atau PAKET RUMAH
+      const isVoucher = pkgName.toLowerCase().includes("voucher");
 
       currentOrder = {
         package: pkgName,
         price: pkgPrice,
         speed: pkgSpeed,
+        isVoucher: isVoucher,
         invId: `INV-${new Date().getFullYear()}${String(new Date().getMonth()+1).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`,
-        uniqueCode: Math.floor(Math.random() * 800) + 100
+        uniqueCode: Math.floor(Math.random() * 800) + 100,
+        // Generate voucher code berawalan GAN-
+        generatedVoucher: generateVoucherCode(pkgName)
       };
 
       stepForm.classList.remove("hidden");
       stepQris.classList.add("hidden");
       stepReceipt.classList.add("hidden");
+
+      // Sesuaikan judul dan input alamat
+      if (isVoucher) {
+        if (modalTitle) modalTitle.textContent = "Beli Voucher Hotspot Kilat";
+        if (addressGroup) addressGroup.style.display = "none";
+        if (addressInput) addressInput.removeAttribute("required");
+      } else {
+        if (modalTitle) modalTitle.textContent = "Formulir Pemasangan Internet Rumah";
+        if (addressGroup) addressGroup.style.display = "block";
+        if (addressInput) addressInput.setAttribute("required", "true");
+      }
 
       document.getElementById("order-pkg-display").value = `${pkgName} (${pkgSpeed}) - Rp ${pkgPrice.toLocaleString("id-ID")}`;
       orderModal.classList.add("active");
@@ -276,11 +305,16 @@ function initOrderFlow() {
       e.preventDefault();
       const name = document.getElementById("cust-name").value.trim();
       const phone = document.getElementById("cust-phone").value.trim();
-      const address = document.getElementById("cust-address").value.trim();
+      const address = currentOrder.isVoucher ? "-" : (addressInput?.value.trim() || "-");
       const method = document.querySelector("input[name='payment_method']:checked")?.value || "qris";
 
-      if (!name || !phone || !address) {
-        showToast("Harap isi semua bidang formulir.", "error");
+      if (!name || !phone) {
+        showToast("Harap isi Nama dan Nomor WhatsApp Anda.", "error");
+        return;
+      }
+
+      if (!currentOrder.isVoucher && (!address || address === "-")) {
+        showToast("Harap isi Alamat Pemasangan Rumah Anda.", "error");
         return;
       }
 
@@ -291,7 +325,8 @@ function initOrderFlow() {
       currentOrder.totalAmount = currentOrder.price + (method === "qris" ? currentOrder.uniqueCode : 0);
 
       if (method === "whatsapp") {
-        openWhatsAppOrder(currentOrder);
+        currentOrder.status = "Menunggu Pembayaran / Pemasangan";
+        openCustomerWhatsApp(currentOrder);
         renderReceiptView(currentOrder);
       } else {
         renderQrisView(currentOrder);
@@ -315,12 +350,53 @@ function initOrderFlow() {
     });
   }
 
-  const btnSendReceiptWa = document.getElementById("btn-send-receipt-wa");
-  if (btnSendReceiptWa) {
-    btnSendReceiptWa.addEventListener("click", () => {
-      if (currentOrder) openWhatsAppOrder(currentOrder);
+  // Tombol Salin Kode Voucher di Tanda Terima
+  const btnCopyVoucher = document.getElementById("btn-copy-voucher-code");
+  if (btnCopyVoucher) {
+    btnCopyVoucher.addEventListener("click", () => {
+      if (currentOrder && currentOrder.generatedVoucher) {
+        navigator.clipboard.writeText(currentOrder.generatedVoucher);
+        showToast(`Kode ${currentOrder.generatedVoucher} disalin!`, "success");
+      }
     });
   }
+
+  // Tombol Gunakan Kode & Login Otomatis
+  const btnAutoUseVoucher = document.getElementById("btn-auto-use-voucher");
+  if (btnAutoUseVoucher) {
+    btnAutoUseVoucher.addEventListener("click", () => {
+      if (currentOrder && currentOrder.generatedVoucher) {
+        const usernameInput = document.getElementById("username");
+        if (usernameInput) {
+          usernameInput.value = currentOrder.generatedVoucher;
+        }
+        orderModal.classList.remove("active");
+        showToast(`Kode ${currentOrder.generatedVoucher} dimasukkan ke form login!`, "success");
+        // Trigger login
+        setTimeout(() => {
+          document.getElementById("btn-submit-login")?.click();
+        }, 400);
+      }
+    });
+  }
+
+  // Tombol Kirim Notifikasi Penjualan ke WhatsApp Pemilik
+  const btnSendOwnerWa = document.getElementById("btn-send-owner-wa");
+  if (btnSendOwnerWa) {
+    btnSendOwnerWa.addEventListener("click", () => {
+      if (currentOrder) {
+        openOwnerNotificationWhatsApp(currentOrder);
+      }
+    });
+  }
+}
+
+function generateVoucherCode(pkgName) {
+  const letters = ['A','B','C','D','E','F','G','H','J','K','L','M','N','P','R','S','T','V','W','X','Y','Z'];
+  const rndL = letters[Math.floor(Math.random() * letters.length)];
+  const rndNum = Math.floor(1000 + Math.random() * 9000);
+  const rndTail = Math.floor(10 + Math.random() * 90);
+  return `GAN-${rndNum}-${rndL}${rndTail}`;
 }
 
 function renderQrisView(order) {
@@ -371,23 +447,64 @@ function renderReceiptView(order) {
   document.getElementById("receipt-name").textContent = order.name;
   document.getElementById("receipt-pkg").textContent = `${order.package} (${order.speed})`;
   document.getElementById("receipt-total").textContent = `Rp ${order.totalAmount.toLocaleString("id-ID")}`;
-  document.getElementById("receipt-status").textContent = order.status || "Menunggu Pemasangan/Aktivasi";
+  document.getElementById("receipt-status").textContent = order.status || "LUNAS (PAID)";
+
+  // Tampilkan Kartu Voucher jika produk yang dibeli adalah voucher
+  const voucherTicketCard = document.getElementById("receipt-voucher-card");
+  const voucherCodeDisplay = document.getElementById("receipt-voucher-code");
+  const voucherValidity = document.getElementById("receipt-voucher-validity");
+  const voucherSpeed = document.getElementById("receipt-voucher-speed");
+
+  if (order.isVoucher && voucherTicketCard) {
+    voucherTicketCard.classList.remove("hidden");
+    if (voucherCodeDisplay) voucherCodeDisplay.textContent = order.generatedVoucher;
+    if (voucherValidity) voucherValidity.textContent = order.package.replace("Voucher Hotspot ", "");
+    if (voucherSpeed) voucherSpeed.textContent = order.speed;
+  } else if (voucherTicketCard) {
+    voucherTicketCard.classList.add("hidden");
+  }
 }
 
-function openWhatsAppOrder(order) {
+/**
+ * Notifikasi ke Pemilik / Admin saat Voucher Terjual
+ */
+function openOwnerNotificationWhatsApp(order) {
+  const timeNow = new Date().toLocaleString("id-ID", {
+    dateStyle: "medium",
+    timeStyle: "short"
+  });
+
+  const message = `🔔 *NOTIFIKASI VOUCHER TERJUAL - ${CONFIG.brandName.toUpperCase()}* 🔔
+
+Halo Pemilik / Admin, ada transaksi voucher berhasil:
+━━━━━━━━━━━━━━━━━━━━
+📄 *No. Invoice:* ${order.invId}
+👤 *Pembeli:* ${order.name}
+📱 *No. WhatsApp:* ${order.phone}
+🎫 *Paket:* ${order.package} (${order.speed})
+🔑 *KODE VOUCHER:* ${order.generatedVoucher}
+💰 *Total Diterima:* Rp ${order.totalAmount.toLocaleString("id-ID")}
+💳 *Metode:* ${order.paymentMethod.toUpperCase()} (${order.status || 'LUNAS'})
+⏰ *Waktu:* ${timeNow} WIB
+━━━━━━━━━━━━━━━━━━━━
+✅ Voucher telah otomatis diterbitkan dan siap dipakai oleh pembeli di sistem MikroTik.`;
+
+  const waUrl = `https://wa.me/${CONFIG.csWhatsApp}?text=${encodeURIComponent(message)}`;
+  window.open(waUrl, "_blank");
+}
+
+function openCustomerWhatsApp(order) {
   const message = `Halo Admin *${CONFIG.brandName}*, saya ingin konfirmasi pesanan:
 
 📄 *No. Invoice:* ${order.invId}
 👤 *Nama:* ${order.name}
 📱 *WhatsApp:* ${order.phone}
-📍 *Alamat:* ${order.address}
-
+${order.isVoucher ? '' : `📍 *Alamat:* ${order.address}\n`}
 📦 *Paket:* ${order.package}
 💰 *Total:* Rp ${order.totalAmount.toLocaleString("id-ID")}
 💳 *Metode:* ${order.paymentMethod.toUpperCase()}
-STATUS: ${order.status ? '✅ ' + order.status : 'Menunggu Pemasangan'}
 
-Mohon informasi jadwal instalasi / pengiriman kode voucher. Terima kasih!`;
+Mohon panduan aktivasi/pemasangannya. Terima kasih!`;
 
   const waUrl = `https://wa.me/${CONFIG.csWhatsApp}?text=${encodeURIComponent(message)}`;
   window.open(waUrl, "_blank");

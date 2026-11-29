@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#2563eb" />
-  <title>Login Hotspot Voucher & Internet Fiber - NetRumah</title>
+  <meta name="theme-color" content="#dc2626" />
+  <title>Login Hotspot Voucher & Internet Fiber - Garuda Akses Nusantara</title>
   
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
+  <!-- Favicon Logo Garuda -->
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
   
-  <!-- Zero-Dependency Mobile-First CSS -->
+  <!-- Zero-Dependency Mobile-First CSS (Garuda Red Theme) -->
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -22,7 +22,7 @@
     <div class="demo-banner-content">
       <div class="demo-info-text">
         <span class="demo-badge"><span class="demo-pulse"></span> Sandbox Demo</span>
-        <span class="demo-subtext">Browser mode (tanpa router fisik)</span>
+        <span class="demo-subtext">Browser mode (simulasi tanpa router fisik)</span>
       </div>
       <div class="demo-actions">
         <button id="btn-fill-demo" class="btn-demo" title="Isi kode voucher demo">⚡ Kredensial Demo</button>
@@ -33,21 +33,13 @@
   </div>
 
   <!-- ======================================================================
-       2. HEADER & NAVBAR (Ringkas & Bersih di HP)
+       2. HEADER & NAVBAR (Logo Garuda Akses Nusantara)
        ====================================================================== -->
   <header class="site-header">
     <div class="container">
       <nav class="navbar">
         <a href="login.html" class="brand-logo">
-          <div class="brand-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
-              <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
-              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-              <line x1="12" y1="20" x2="12.01" y2="20"></line>
-            </svg>
-          </div>
-          <div class="brand-text">NetRumah<span>Fiber</span></div>
+          <img src="assets/img/logo.png" alt="Garuda Akses Nusantara" class="site-logo-img" />
         </a>
 
         <div class="header-status-badge">
@@ -59,7 +51,7 @@
   </header>
 
   <!-- ======================================================================
-       3. HERO SECTION (Mobile-First: Card Voucher Langsung Terlihat di Layar HP)
+       3. HERO SECTION (Mobile-First: Card Voucher Langsung di Depan)
        ====================================================================== -->
   <section class="hero-section">
     <div class="container">
@@ -77,7 +69,7 @@
                 </svg>
               </div>
               <h2>Masukkan Kode Voucher</h2>
-              <p>Ketik kode voucher yang Anda miliki untuk mengakses internet</p>
+              <p>Ketik kode voucher Garuda Akses Anda untuk membuka akses internet</p>
             </div>
 
             <!-- Error Box Native MikroTik $(if error) -->
@@ -104,7 +96,7 @@
                     id="username"
                     name="username"
                     class="form-input voucher-input"
-                    placeholder="Contoh: PROMO24J / GUEST123"
+                    placeholder="Contoh: GAN123 / GAN-8921"
                     value="$(username)"
                     required
                     autocomplete="off"
@@ -125,7 +117,7 @@
 
             <div class="login-card-footer">
               <span>Belum punya voucher?</span>
-              <a href="#voucher-list" class="link-scroll-voucher">Beli Voucher Cepat ↓</a>
+              <a href="#voucher-list" class="link-scroll-voucher">Beli Voucher Kilat ↓</a>
             </div>
 
           </div>
@@ -134,25 +126,25 @@
         <!-- Kolom Kanan / Penjelasan & Banner Iklan Pasang Baru Rumah -->
         <div class="hero-info-col">
           <div class="promo-pill">
-            <span>🏠 Khusus Warga & Penghuni Rumah</span>
+            <span>🦅 Garuda Akses Nusantara • Home Fiber</span>
           </div>
           <h1>Mau Internetan Cepat <br class="hide-mobile" /><span class="text-gradient">Tanpa Beli Voucher Lagi?</span></h1>
           <p class="hero-desc">
-            Pasang kabel <strong>Fiber Optik 100% True Unlimited</strong> langsung ke dalam rumah Anda. Nikmati streaming film, meeting lancar, dan main game tanpa takut kuota habis atau harus login berulang kali.
+            Pasang kabel <strong>Fiber Optik 100% True Unlimited</strong> dari Garuda Akses Nusantara langsung ke dalam rumah Anda. Bebas streaming film, meeting lancar, dan main game tanpa batas FUP.
           </p>
 
           <div class="benefit-list">
             <div class="benefit-item">
               <span class="benefit-icon">⚡</span>
               <div>
-                <strong>Speed Kencang & Stabil</strong>
+                <strong>Koneksi Cepat & Stabil Nusantara</strong>
                 <span>Pilihan kecepatan 10 s/d 50 Mbps simetris.</span>
               </div>
             </div>
             <div class="benefit-item">
               <span class="benefit-icon">🚫</span>
               <div>
-                <strong>Tanpa Batas FUP</strong>
+                <strong>True Unlimited Tanpa FUP</strong>
                 <span>Bebas download & nonton tanpa penurunan kecepatan.</span>
               </div>
             </div>
@@ -160,7 +152,7 @@
               <span class="benefit-icon">📶</span>
               <div>
                 <strong>Gratis Sewa Router WiFi</strong>
-                <span>Alat dipinjamkan & instalasi cepat oleh teknisi lokal.</span>
+                <span>Perangkat dipinjamkan & instalasi cepat teknisi resmi GAN.</span>
               </div>
             </div>
           </div>
@@ -182,9 +174,9 @@
   <section id="voucher-list" class="section-vouchers">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag" style="background: #ecfdf5; color: #059669;">Beli Voucher Hotspot</span>
+        <span class="section-tag" style="background: var(--primary-light); color: var(--primary);">Beli Voucher Hotspot</span>
         <h2 class="section-title">Pilihan Voucher Akses Kilat</h2>
-        <p class="section-subtitle">Butuh akses cepat? Beli voucher digital langsung via QRIS atau WhatsApp.</p>
+        <p class="section-subtitle">Akses langsung tanpa ribet. Kode voucher otomatis terbit setelah pembayaran!</p>
       </div>
 
       <div class="voucher-mobile-grid">
@@ -234,10 +226,10 @@
   <section id="paket-rumah" class="section">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Langganan Internet Rumah</span>
-        <h2 class="section-title">Pasang WiFi Rumah Tanpa Batas</h2>
+        <span class="section-tag" style="background: #eff6ff; color: #2563eb;">Langganan Internet Rumah</span>
+        <h2 class="section-title">Pasang WiFi Fiber di Rumah Anda</h2>
         <p class="section-subtitle">
-          Tarik kabel optik langsung ke rumah Anda. Internet 24 jam non-stop tanpa perlu login voucher lagi!
+          Tarik kabel optik Garuda Akses langsung ke rumah Anda. Internet 24 jam non-stop tanpa perlu login voucher lagi!
         </p>
       </div>
 
@@ -352,7 +344,7 @@
   <div id="order-modal" class="modal-overlay">
     <div class="modal-container">
       <div class="modal-header">
-        <h3 class="modal-title">Formulir Pemesanan</h3>
+        <h3 id="order-modal-title" class="modal-title">Formulir Pemesanan</h3>
         <button id="close-order-modal" class="modal-close" aria-label="Tutup">&times;</button>
       </div>
 
@@ -363,7 +355,7 @@
           <form id="order-form">
             <div class="form-group">
               <label class="form-label">Paket / Voucher yang Dipilih</label>
-              <input type="text" id="order-pkg-display" class="form-input" readonly style="background: var(--gray-100); font-weight: 600;" />
+              <input type="text" id="order-pkg-display" class="form-input" readonly style="background: var(--gray-100); font-weight: 700; color: var(--primary);" />
             </div>
 
             <div class="form-group">
@@ -376,9 +368,10 @@
               <input type="tel" id="cust-phone" class="form-input" placeholder="Contoh: 081234567890" required />
             </div>
 
-            <div class="form-group">
-              <label for="cust-address" class="form-label">Alamat / Blok Rumah / Lokasi *</label>
-              <textarea id="cust-address" class="form-input" rows="2" placeholder="Contoh: Blok B3 No. 12, RT 04 / RW 08" required></textarea>
+            <!-- Kolom Alamat: Otomatis disembunyikan untuk pembelian voucher -->
+            <div class="form-group" id="address-field-group">
+              <label for="cust-address" class="form-label">Alamat / Lokasi Pemasangan Rumah *</label>
+              <textarea id="cust-address" class="form-input" rows="2" placeholder="Contoh: Blok B3 No. 12, RT 04 / RW 08"></textarea>
             </div>
 
             <div class="form-group">
@@ -388,7 +381,7 @@
                 <label class="payment-method-card selected">
                   <input type="radio" name="payment_method" value="qris" checked />
                   <div>
-                    <div style="font-weight: 700; font-size: 0.9rem;">QRIS Instant (Simulasi Otomatis)</div>
+                    <div style="font-weight: 700; font-size: 0.9rem;">QRIS Instant (Otomatis Terbit Voucher)</div>
                     <div style="font-size: 0.75rem; color: var(--gray-500);">BCA, Mandiri, GoPay, OVO, ShopeePay, DANA</div>
                   </div>
                 </label>
@@ -397,7 +390,7 @@
                   <input type="radio" name="payment_method" value="whatsapp" />
                   <div>
                     <div style="font-weight: 700; font-size: 0.9rem;">Pesan Langsung via WhatsApp Admin</div>
-                    <div style="font-size: 0.75rem; color: var(--gray-500);">Bayar transfer manual atau saat teknisi datang (COD)</div>
+                    <div style="font-size: 0.75rem; color: var(--gray-500);">Konfirmasi manual via CS Garuda Akses Nusantara</div>
                   </div>
                 </label>
 
@@ -415,7 +408,7 @@
         <div id="order-step-qris" class="hidden">
           <div class="qris-box">
             <div class="qris-header">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
               <span>Scan QRIS untuk Pembayaran</span>
             </div>
 
@@ -428,20 +421,20 @@
                 <rect width="200" height="200" fill="#ffffff"/>
                 <rect x="15" y="15" width="45" height="45" rx="4" fill="#0f172a"/>
                 <rect x="23" y="23" width="29" height="29" rx="2" fill="#ffffff"/>
-                <rect x="29" y="29" width="17" height="17" fill="#2563eb"/>
+                <rect x="29" y="29" width="17" height="17" fill="#dc2626"/>
                 <rect x="140" y="15" width="45" height="45" rx="4" fill="#0f172a"/>
                 <rect x="148" y="23" width="29" height="29" rx="2" fill="#ffffff"/>
-                <rect x="154" y="29" width="17" height="17" fill="#2563eb"/>
+                <rect x="154" y="29" width="17" height="17" fill="#dc2626"/>
                 <rect x="15" y="140" width="45" height="45" rx="4" fill="#0f172a"/>
                 <rect x="23" y="148" width="29" height="29" rx="2" fill="#ffffff"/>
-                <rect x="29" y="154" width="17" height="17" fill="#2563eb"/>
+                <rect x="29" y="154" width="17" height="17" fill="#dc2626"/>
                 <rect x="70" y="20" width="12" height="12" fill="#0f172a"/>
                 <rect x="90" y="20" width="18" height="8" fill="#0f172a"/>
                 <rect x="115" y="25" width="14" height="12" fill="#0f172a"/>
                 <rect x="70" y="45" width="8" height="20" fill="#0f172a"/>
                 <rect x="85" y="40" width="22" height="12" fill="#0f172a"/>
                 <rect x="115" y="48" width="14" height="10" fill="#0f172a"/>
-                <rect x="80" y="80" width="40" height="40" rx="8" fill="#2563eb"/>
+                <rect x="80" y="80" width="40" height="40" rx="8" fill="#dc2626"/>
                 <circle cx="100" cy="100" r="10" fill="#ffffff"/>
                 <rect x="70" y="130" width="14" height="14" fill="#0f172a"/>
                 <rect x="90" y="140" width="30" height="10" fill="#0f172a"/>
@@ -454,8 +447,8 @@
               Waktu Tersisa: <span id="qris-timer-text">14:59</span>
             </div>
 
-            <div style="font-size: 1.45rem; font-weight: 800; color: var(--primary);" id="qris-nominal">
-              Rp 220.342
+            <div style="font-size: 1.45rem; font-weight: 900; color: var(--primary);" id="qris-nominal">
+              Rp 5.241
             </div>
 
             <div class="simulation-trigger-box">
@@ -469,24 +462,43 @@
           </div>
         </div>
 
-        <!-- Step 3: Faktur Digital / Bukti Pemesanan -->
+        <!-- Step 3: Faktur Digital + Voucher Code Card + Notifikasi Pemilik -->
         <div id="order-step-receipt" class="hidden">
           <div class="receipt-box">
             <div class="receipt-icon-success">
               <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
             </div>
-            <h3 style="font-size: 1.3rem; color: var(--gray-900); font-weight: 800;">Pemesanan Berhasil!</h3>
+            <h3 style="font-size: 1.3rem; color: var(--gray-900); font-weight: 800;">Pembayaran Berhasil!</h3>
             <p style="font-size: 0.85rem; color: var(--gray-500); margin-top: 0.25rem;">
-              Data pemesanan Anda telah terdaftar ke sistem admin NetRumah.
+              Transaksi Anda telah terverifikasi oleh Garuda Akses Nusantara.
             </p>
 
+            <!-- KARTU VOUCHER PELANGGAN (Otomatis Muncul untuk Pembelian Voucher) -->
+            <div id="receipt-voucher-card" class="voucher-ticket-card">
+              <div class="ticket-header">
+                <span>🎫 KODE VOUCHER INTERNET ANDA</span>
+              </div>
+              <div class="ticket-code-display">
+                <span id="receipt-voucher-code" class="voucher-code-highlight">GAN-8823-X9</span>
+                <button type="button" id="btn-copy-voucher-code" class="btn-copy-code" title="Salin Kode Voucher">Salin</button>
+              </div>
+              <div class="ticket-details">
+                <span>Masa Aktif: <strong id="receipt-voucher-validity">24 Jam</strong></span> • 
+                <span>Speed: <strong id="receipt-voucher-speed">10 Mbps</strong></span>
+              </div>
+              <button type="button" id="btn-auto-use-voucher" class="btn-primary" style="margin-top: 0.85rem; background: #dc2626; width: 100%;">
+                ⚡ Pakai Kode & Hubungkan Sekarang
+              </button>
+            </div>
+
+            <!-- TABEL DETAIL INVOICE -->
             <table class="receipt-details-table">
               <tr>
                 <td>No. Invoice:</td>
                 <td id="receipt-inv">-</td>
               </tr>
               <tr>
-                <td>Nama:</td>
+                <td>Nama Pembeli:</td>
                 <td id="receipt-name">-</td>
               </tr>
               <tr>
@@ -503,14 +515,28 @@
               </tr>
             </table>
 
-            <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1.25rem;">
-              <button id="btn-send-receipt-wa" class="btn-primary" style="background: #15803d;">
-                <span>Kirim Bukti ke WhatsApp Admin</span>
+            <!-- KOTAK NOTIFIKASI PEMILIK (OWNER SALES NOTIFICATION) -->
+            <div class="owner-notify-box">
+              <div class="notify-icon-row">
+                <span style="font-size: 1.15rem;">🔔</span>
+                <div>
+                  <strong>Notifikasi Penjualan untuk Pemilik:</strong>
+                  <p style="font-size: 0.775rem; color: #166534; margin-top: 2px;">
+                    Sistem telah merekap data penjualan voucher ini. Teruskan rekapan transaksi ini ke WhatsApp Pemilik / Admin:
+                  </p>
+                </div>
+              </div>
+              <button type="button" id="btn-send-owner-wa" class="btn-primary" style="background: #166534; font-size: 0.825rem; padding: 0.6rem 1rem; width: 100%; margin-top: 0.65rem;">
+                📲 Kirim Rekapan Terjual ke WA Pemilik
               </button>
-              <button onclick="window.print()" class="btn-outline">
+            </div>
+
+            <div style="margin-top: 1rem;">
+              <button onclick="window.print()" class="btn-outline" style="width: 100%;">
                 🖨️ Simpan / Cetak Bukti PDF
               </button>
             </div>
+
           </div>
         </div>
 
@@ -529,13 +555,13 @@
       <div class="modal-body">
         <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 1rem;">
           <div style="width: 10px; height: 10px; border-radius: 50%; background: #10b981;"></div>
-          <span style="font-weight: 700; color: #10b981; font-size: 0.95rem;">HP Anda Terhubung ke Internet</span>
+          <span style="font-weight: 700; color: #10b981; font-size: 0.95rem;">HP Anda Terhubung ke Garuda Akses</span>
         </div>
 
         <div class="status-stats-grid">
           <div class="status-stat-item">
             <div class="status-stat-label">Kode Voucher</div>
-            <div class="status-stat-val" id="status-username">DEMO123</div>
+            <div class="status-stat-val" id="status-username" style="color: var(--primary);">GAN123</div>
           </div>
           <div class="status-stat-item">
             <div class="status-stat-label">Sisa Waktu</div>
@@ -565,17 +591,17 @@
        ====================================================================== -->
   <footer class="site-footer">
     <div class="container text-center">
-      <div style="font-weight: 700; font-size: 1.1rem; color: #ffffff; margin-bottom: 0.4rem;">
-        NetRumah Fiber
+      <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+        <img src="assets/img/logo.png" alt="Garuda Akses Nusantara" style="height: 32px; width: auto;" />
       </div>
       <p style="font-size: 0.8rem; color: var(--gray-400); margin-bottom: 0.75rem;">
-        Layanan Internet Cepat & Hotspot Wi-Fi Warga. Butuh bantuan teknis? Hubungi kami via WhatsApp.
+        Koneksi Internet Cepat & Hotspot Wi-Fi Warga Nusantara. Butuh bantuan teknis? Hubungi kami via WhatsApp.
       </p>
-      <a href="https://wa.me/6281234567890" class="cs-phone-link" style="color: #60a5fa; font-weight: 600; text-decoration: none; font-size: 0.9rem;">
+      <a href="https://wa.me/6281234567890" class="cs-phone-link" style="color: #fca5a5; font-weight: 700; text-decoration: none; font-size: 0.9rem;">
         +62 812-3456-7890
       </a>
       <div style="margin-top: 1.5rem; font-size: 0.75rem; color: var(--gray-500); border-top: 1px solid var(--gray-800); padding-top: 1rem;">
-        &copy; 2026 NetRumah Fiber • MikroTik RouterOS Captive Portal
+        &copy; 2026 Garuda Akses Nusantara • MikroTik RouterOS Captive Portal
       </div>
     </div>
   </footer>

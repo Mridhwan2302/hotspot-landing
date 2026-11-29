@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sesi Berakhir (Logout) - NetRumah Fiber</title>
+  <title>Sesi Berakhir (Logout) - Garuda Akses Nusantara</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -13,26 +14,23 @@
     <div class="container">
       <nav class="navbar">
         <a href="login.html" class="brand-logo">
-          <div class="brand-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
-          </div>
-          <div class="brand-text">NetRumah<span>Fiber</span></div>
+          <img src="assets/img/logo.png" alt="Garuda Akses Nusantara" class="site-logo-img" />
         </a>
       </nav>
     </div>
   </header>
 
   <main style="padding: 3rem 0; flex-grow: 1;">
-    <div class="container" style="max-width: 520px;">
+    <div class="container" style="max-width: 500px;">
       
       <div class="status-card" style="text-align: center;">
-        <div style="width: 54px; height: 54px; background: #fee2e2; color: #ef4444; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+        <div style="width: 50px; height: 50px; background: #fee2e2; color: #ef4444; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg>
         </div>
 
-        <h2 style="font-size: 1.35rem; color: var(--gray-900); font-weight: 700;">Anda Telah Logout</h2>
-        <p style="font-size: 0.85rem; color: var(--gray-500); margin-top: 0.25rem;">
-          Sesi hotspot untuk pengguna <strong>$(username)</strong> telah berhasil diputuskan.
+        <h2 style="font-size: 1.35rem; color: var(--gray-900); font-weight: 800;">Sesi Hotspot Terputus</h2>
+        <p style="font-size: 0.825rem; color: var(--gray-500); margin-top: 0.25rem;">
+          Voucher <strong>$(username)</strong> telah berhasil logout dari jaringan.
         </p>
 
         <div class="status-stats-grid" style="margin-top: 1.25rem;">
@@ -42,7 +40,7 @@
           </div>
           <div class="status-stat-item">
             <div class="status-stat-label">Total Data</div>
-            <div class="status-stat-val">↓ $(bytes-out-nice)</div>
+            <div class="status-stat-val" style="color: var(--primary);">↓ $(bytes-out-nice)</div>
           </div>
         </div>
 
@@ -54,9 +52,9 @@
     </div>
   </main>
 
-  <footer class="site-footer" style="padding: 1.5rem 0;">
-    <div class="container text-center" style="font-size: 0.8rem;">
-      <p>&copy; 2026 NetRumah Fiber • Layanan Hotspot & Internet Fiber RT/RW Net</p>
+  <footer class="site-footer" style="padding: 1.25rem 0;">
+    <div class="container text-center" style="font-size: 0.775rem;">
+      <p>&copy; 2026 Garuda Akses Nusantara • Layanan Hotspot & Internet Fiber</p>
     </div>
   </footer>
 
