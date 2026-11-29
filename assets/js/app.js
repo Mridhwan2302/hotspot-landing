@@ -344,8 +344,14 @@ function initOrderFlow() {
       setTimeout(() => {
         if (qrisCountdownInterval) clearInterval(qrisCountdownInterval);
         currentOrder.status = "LUNAS (PAID)";
-        showToast("Pembayaran QRIS Berhasil Diverifikasi!", "success");
+        showToast("Pembayaran QRIS Berhasil! Kode voucher terbit.", "success");
         renderReceiptView(currentOrder);
+
+        // OTOMATIS KIRIM NOTIFIKASI KE WHATSAPP PEMILIK
+        setTimeout(() => {
+          openOwnerNotificationWhatsApp(currentOrder);
+          showToast("🔔 Notifikasi penjualan voucher otomatis dibuka ke WhatsApp Pemilik!", "success");
+        }, 700);
       }, 1000);
     });
   }
