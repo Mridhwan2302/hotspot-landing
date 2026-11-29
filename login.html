@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Login Hotspot & Langganan Internet Rumah - NetRumah Fiber</title>
+  
+  <!-- Favicon and App Meta -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232563eb'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" />
+  
+  <!-- Lightweight Modern CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       1. LIVE DEMO / SANDBOX BANNER (Auto-activates outside RouterOS)
+       ====================================================================== -->
+  <div id="demo-banner" class="demo-banner hidden">
+    <div class="demo-banner-content">
+      <div style="display: flex; align-items: center; gap: 0.65rem;">
+        <span class="demo-badge">
+          <span class="demo-pulse"></span> Mode Sandbox Demo Aktif
+        </span>
+        <span>Halaman berjalan di browser tanpa router fisik MikroTik.</span>
+      </div>
+      <div class="demo-actions">
+        <button id="btn-fill-demo" class="btn-demo" title="Otomatis isi kredensial demo untuk tes login sukses">
+          ⚡ Kredensial Demo
+        </button>
+        <button id="btn-sim-error" class="btn-demo btn-demo-error" title="Picu pesan error login MikroTik">
+          ⚠️ Tes Error Login
+        </button>
+        <button id="btn-reset-demo" class="btn-demo" title="Reset state">
+          🔄 Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       2. HEADER & NAVBAR
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="login.html" class="brand-logo">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+              <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+              <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+          </div>
+          <div class="brand-text">NetRumah<span>Fiber</span></div>
+        </a>
+
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div class="header-status-badge">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+            <span>Jaringan Hotspot Aktif</span>
+          </div>
+          <a href="#paket" class="btn-outline" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; display: none;">
+            Beli Paket
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       3. HERO SECTION (Captive Portal Login + Product Highlights)
+       ====================================================================== -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <!-- Left: Marketing Value Proposition -->
+        <div class="hero-content">
+          <div class="feature-pill" style="margin-bottom: 1rem; border-color: rgba(37, 99, 235, 0.2); background: rgba(37, 99, 235, 0.05); color: var(--primary);">
+            <span>🚀 100% Kabel Fiber Optic True Unlimited</span>
+          </div>
+          <h1>Internet Rumah Cepat, <br /><span class="text-gradient">Stabil Tanpa Kuota FUP</span></h1>
+          <p>
+            Selamat datang di gerbang captive portal NetRumah Fiber. Masukkan akun Anda untuk mulai berselancar, atau pilih paket langganan bulanan rumahan dengan instalasi cepat & harga terjangkau.
+          </p>
+
+          <div class="feature-pill-list">
+            <div class="feature-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Latensi Rendah (Gaming)</span>
+            </div>
+            <div class="feature-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Speed Simetris 1:1</span>
+            </div>
+            <div class="feature-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span>Gratis Sewa Router WiFi</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#paket" class="btn-primary" style="width: auto; padding: 0.85rem 1.75rem;">
+              <span>Lihat Paket Bulanan</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="#voucher" class="btn-outline">
+              Beli Voucher Harian
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Modern MikroTik Login Card -->
+        <div>
+          <div class="login-card">
+            <div class="login-card-header">
+              <h2>Masuk ke Jaringan Hotspot</h2>
+              <p>Gunakan akun langganan Anda atau kode voucher</p>
+            </div>
+
+            <!-- Login Method Tabs -->
+            <div class="login-tabs">
+              <button type="button" id="tab-member" class="tab-btn active">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <span>Akun Member</span>
+              </button>
+              <button type="button" id="tab-voucher" class="tab-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                <span>Kode Voucher</span>
+              </button>
+            </div>
+
+            <!-- Native MikroTik Error Block $(if error) -->
+            <!-- In real MikroTik, the block below is rendered dynamically by RouterOS -->
+            <!-- $(if error) -->
+            <div id="error-alert-box" class="error-alert hidden">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span id="error-message">$(error)</span>
+            </div>
+            <!-- $(endif) -->
+
+            <!-- Form MikroTik Standard Hotspot -->
+            <form id="login-form" name="login" action="$(link-login-only)" method="post">
+              <!-- MikroTik Hidden Inputs -->
+              <input type="hidden" name="dst" value="$(link-orig)" />
+              <input type="hidden" name="popup" value="true" />
+              <input type="hidden" id="login-mode" value="member" />
+
+              <div class="form-group">
+                <label id="username-label" for="username" class="form-label">Username / ID Pelanggan</label>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  class="form-input"
+                  placeholder="Masukkan username Anda"
+                  value="$(username)"
+                  required
+                  autocomplete="username"
+                  autocapitalize="none"
+                />
+              </div>
+
+              <div id="password-group" class="form-group">
+                <label for="password" class="form-label">Kata Sandi (Password)</label>
+                <div class="input-with-icon">
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="form-input"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                  />
+                  <button type="button" id="toggle-password" class="input-icon-btn" aria-label="Lihat kata sandi">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="btn-submit-login" class="btn-primary">
+                <span>Hubungkan Sekarang</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </form>
+
+            <div class="login-footer-info">
+              <span>Belum berlangganan internet rumah?</span>
+              <a href="#paket">Pesan Paket Sekarang ↓</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       4. MONTHLY PACKAGES PRICING SECTION
+       ====================================================================== -->
+  <section id="paket" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Paket Internet Rumah</span>
+        <h2 class="section-title">Solusi Internet Fiber Cepat & Terjangkau</h2>
+        <p class="section-subtitle">
+          Pilihan paket bulanan tanpa batasan kuota (True Unlimited) dengan kecepatan simetris unduh & unggah untuk keluarga dan produktivitas Anda.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        
+        <!-- Package 1: Home Lite -->
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3 class="pricing-name">Home Lite</h3>
+            <p class="pricing-desc">Pilihan hemat untuk browsing, medsos, dan 1-3 perangkat.</p>
+            <div class="pricing-speed-badge">
+              Kecepatan: <strong>10 Mbps</strong> Simetris
+            </div>
+          </div>
+
+          <div class="pricing-price-box">
+            <span class="pricing-price">Rp 150.000</span>
+            <span class="pricing-period">/ bulan</span>
+          </div>
+
+          <ul class="pricing-features">
+            <li>
+              <span class="feature-check">✓</span>
+              <span>100% Fiber Optic Tanpa Kuota (No FUP)</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Ideal untuk 1 - 3 Perangkat Aktif</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Gratis Sewa Modem WiFi Router</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Dukungan Bantuan Teknis 24 Jam</span>
+            </li>
+          </ul>
+
+          <button
+            class="btn-outline btn-order-package"
+            data-package="Home Lite"
+            data-speed="10 Mbps"
+            data-price="150000"
+          >
+            Pilih Paket Ini
+          </button>
+        </div>
+
+        <!-- Package 2: Home Family (Featured) -->
+        <div class="pricing-card featured">
+          <div class="featured-badge">⭐ Paling Diminati Warga</div>
+          <div class="pricing-header">
+            <h3 class="pricing-name">Home Family</h3>
+            <p class="pricing-desc">Sangat cocok untuk streaming HD keluarga & meeting kerja lancar.</p>
+            <div class="pricing-speed-badge">
+              Kecepatan: <strong>20 Mbps</strong> Simetris
+            </div>
+          </div>
+
+          <div class="pricing-price-box">
+            <span class="pricing-price">Rp 220.000</span>
+            <span class="pricing-period">/ bulan</span>
+          </div>
+
+          <ul class="pricing-features">
+            <li>
+              <span class="feature-check">✓</span>
+              <span>100% Fiber Optic True Unlimited</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Optimal untuk 4 - 7 Perangkat Bersamaan</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Streaming Netflix & YouTube 4K Bebas Buffering</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Prioritas Bandwidth & Response Cepat CS</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Bebas Biaya Instalasi Awal*</span>
+            </li>
+          </ul>
+
+          <button
+            class="btn-primary btn-order-package"
+            data-package="Home Family"
+            data-speed="20 Mbps"
+            data-price="220000"
+          >
+            Langganan Sekarang
+          </button>
+        </div>
+
+        <!-- Package 3: Home Ultra -->
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3 class="pricing-name">Home Ultra Pro</h3>
+            <p class="pricing-desc">Kecepatan tinggi untuk gaming kompetitif, streamer, dan kantor rumahan.</p>
+            <div class="pricing-speed-badge">
+              Kecepatan: <strong>50 Mbps</strong> Simetris
+            </div>
+          </div>
+
+          <div class="pricing-price-box">
+            <span class="pricing-price">Rp 350.000</span>
+            <span class="pricing-period">/ bulan</span>
+          </div>
+
+          <ul class="pricing-features">
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Dedicated Bandwidth True Unlimited</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Kapasitas hingga 15+ Perangkat</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Ultra Low Latency (Ping stabil untuk Game)</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Router Dual-Band Gigabit AC1200</span>
+            </li>
+            <li>
+              <span class="feature-check">✓</span>
+              <span>Layanan Prioritas Teknisi On-Site</span>
+            </li>
+          </ul>
+
+          <button
+            class="btn-outline btn-order-package"
+            data-package="Home Ultra Pro"
+            data-speed="50 Mbps"
+            data-price="350000"
+          >
+            Pilih Paket Ini
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. VOUCHER HOTSPOT RT/RW NET SECTION
+       ====================================================================== -->
+  <section id="voucher" class="vouchers-section">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 1.5rem;">
+        <span class="section-tag" style="background: #ecfdf5; color: #059669;">Akses Instan</span>
+        <h2 class="section-title">Voucher Hotspot Harian & Mingguan</h2>
+        <p class="section-subtitle">Butuh akses cepat tanpa langganan bulanan? Beli voucher instan di bawah ini.</p>
+      </div>
+
+      <div class="voucher-grid">
+        <div class="voucher-card">
+          <div class="voucher-duration">1 Jam Akses</div>
+          <div class="voucher-price">Rp 2.000</div>
+          <p class="voucher-desc">Kecepatan s/d 5 Mbps, cocok untuk browsing singkat.</p>
+          <button class="btn-outline btn-order-package" style="width: 100%; font-size: 0.8rem; padding: 0.5rem;" data-package="Voucher 1 Jam" data-speed="5 Mbps" data-price="2000">
+            Beli Voucher
+          </button>
+        </div>
+
+        <div class="voucher-card" style="border-color: var(--primary); background: #eff6ff;">
+          <div class="voucher-duration">24 Jam (1 Hari)</div>
+          <div class="voucher-price">Rp 5.000</div>
+          <p class="voucher-desc">Kecepatan s/d 10 Mbps, aktif seharian penuh.</p>
+          <button class="btn-primary btn-order-package" style="width: 100%; font-size: 0.8rem; padding: 0.5rem;" data-package="Voucher 24 Jam" data-speed="10 Mbps" data-price="5000">
+            Beli Voucher
+          </button>
+        </div>
+
+        <div class="voucher-card">
+          <div class="voucher-duration">7 Hari (1 Minggu)</div>
+          <div class="voucher-price">Rp 25.000</div>
+          <p class="voucher-desc">Kecepatan s/d 10 Mbps, hemat untuk tugas dan hiburan.</p>
+          <button class="btn-outline btn-order-package" style="width: 100%; font-size: 0.8rem; padding: 0.5rem;" data-package="Voucher 7 Hari" data-speed="10 Mbps" data-price="25000">
+            Beli Voucher
+          </button>
+        </div>
+
+        <div class="voucher-card">
+          <div class="voucher-duration">30 Hari (1 Bulan)</div>
+          <div class="voucher-price">Rp 60.000</div>
+          <p class="voucher-desc">Kecepatan s/d 10 Mbps, fleksibel tanpa kabel ke rumah.</p>
+          <button class="btn-outline btn-order-package" style="width: 100%; font-size: 0.8rem; padding: 0.5rem;" data-package="Voucher 30 Hari Hotspot" data-speed="10 Mbps" data-price="60000">
+            Beli Voucher
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       6. INTERACTIVE REGISTRATION & CHECKOUT MODAL
+       ====================================================================== -->
+  <div id="order-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Formulir Pemesanan & Langganan</h3>
+        <button id="close-order-modal" class="modal-close" aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        
+        <!-- Step 1: Input Customer Details & Payment Selection -->
+        <div id="order-step-form">
+          <form id="order-form">
+            <div class="form-group">
+              <label class="form-label">Paket yang Dipilih</label>
+              <input type="text" id="order-pkg-display" class="form-input" readonly style="background: var(--gray-100); font-weight: 600;" />
+            </div>
+
+            <div class="form-group">
+              <label for="cust-name" class="form-label">Nama Lengkap Pelanggan *</label>
+              <input type="text" id="cust-name" class="form-input" placeholder="Contoh: Budi Santoso" required />
+            </div>
+
+            <div class="form-group">
+              <label for="cust-phone" class="form-label">Nomor WhatsApp Aktif *</label>
+              <input type="tel" id="cust-phone" class="form-input" placeholder="Contoh: 081234567890" required />
+            </div>
+
+            <div class="form-group">
+              <label for="cust-address" class="form-label">Alamat / Blok & Nomor Rumah *</label>
+              <textarea id="cust-address" class="form-input" rows="2" placeholder="Contoh: Blok B3 No. 12, RT 04 / RW 08" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Pilih Metode Pembayaran</label>
+              <div class="payment-methods-grid">
+                
+                <label class="payment-method-card selected">
+                  <input type="radio" name="payment_method" value="qris" checked />
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.9rem;">QRIS Instant (Simulasi Otomatis)</div>
+                    <div style="font-size: 0.75rem; color: var(--gray-500);">BCA, Mandiri, GoPay, OVO, ShopeePay, DANA</div>
+                  </div>
+                </label>
+
+                <label class="payment-method-card">
+                  <input type="radio" name="payment_method" value="va" />
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.9rem;">Virtual Account Bank</div>
+                    <div style="font-size: 0.75rem; color: var(--gray-500);">Transfer otomatis via ATM atau Mobile Banking</div>
+                  </div>
+                </label>
+
+                <label class="payment-method-card">
+                  <input type="radio" name="payment_method" value="whatsapp" />
+                  <div>
+                    <div style="font-weight: 700; font-size: 0.9rem;">Konfirmasi Langsung WhatsApp Admin</div>
+                    <div style="font-size: 0.75rem; color: var(--gray-500);">Bayar saat teknisi selesai pasang di rumah (COD)</div>
+                  </div>
+                </label>
+
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top: 1rem;">
+              <span>Lanjutkan Pembayaran</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Step 2: Interactive QRIS Sandbox Checkout -->
+        <div id="order-step-qris" class="hidden">
+          <div class="qris-box">
+            <div class="qris-header">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              <span>Scan QRIS untuk Menyelesaikan Pesanan</span>
+            </div>
+
+            <div style="font-size: 0.85rem; color: var(--gray-500); margin-top: 0.25rem;">
+              No. Invoice: <strong id="qris-inv-id">INV-202611-0000</strong>
+            </div>
+
+            <div class="qris-code-wrapper">
+              <!-- Inline High-Quality Standard QRIS Graphic -->
+              <svg class="qris-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="200" fill="#ffffff"/>
+                <!-- Corner 1 -->
+                <rect x="15" y="15" width="45" height="45" rx="4" fill="#0f172a"/>
+                <rect x="23" y="23" width="29" height="29" rx="2" fill="#ffffff"/>
+                <rect x="29" y="29" width="17" height="17" fill="#2563eb"/>
+                <!-- Corner 2 -->
+                <rect x="140" y="15" width="45" height="45" rx="4" fill="#0f172a"/>
+                <rect x="148" y="23" width="29" height="29" rx="2" fill="#ffffff"/>
+                <rect x="154" y="29" width="17" height="17" fill="#2563eb"/>
+                <!-- Corner 3 -->
+                <rect x="15" y="140" width="45" height="45" rx="4" fill="#0f172a"/>
+                <rect x="23" y="148" width="29" height="29" rx="2" fill="#ffffff"/>
+                <rect x="29" y="154" width="17" height="17" fill="#2563eb"/>
+                <!-- Data blocks simulation -->
+                <rect x="70" y="20" width="12" height="12" fill="#0f172a"/>
+                <rect x="90" y="20" width="18" height="8" fill="#0f172a"/>
+                <rect x="115" y="25" width="14" height="12" fill="#0f172a"/>
+                <rect x="70" y="45" width="8" height="20" fill="#0f172a"/>
+                <rect x="85" y="40" width="22" height="12" fill="#0f172a"/>
+                <rect x="115" y="48" width="14" height="10" fill="#0f172a"/>
+                <!-- Middle Center Logo Box -->
+                <rect x="80" y="80" width="40" height="40" rx="8" fill="#2563eb"/>
+                <circle cx="100" cy="100" r="10" fill="#ffffff"/>
+                <!-- Bottom data blocks -->
+                <rect x="70" y="130" width="14" height="14" fill="#0f172a"/>
+                <rect x="90" y="140" width="30" height="10" fill="#0f172a"/>
+                <rect x="135" y="130" width="18" height="12" fill="#0f172a"/>
+                <rect x="160" y="145" width="20" height="15" fill="#0f172a"/>
+                <rect x="140" y="85" width="15" height="30" fill="#0f172a"/>
+                <rect x="20" y="80" width="15" height="15" fill="#0f172a"/>
+                <rect x="45" y="90" width="15" height="20" fill="#0f172a"/>
+              </svg>
+            </div>
+
+            <div class="qris-timer">
+              Batas Waktu Pembayaran: <span id="qris-timer-text">14:59</span>
+            </div>
+
+            <div style="font-size: 1.45rem; font-weight: 800; color: var(--primary);" id="qris-nominal">
+              Rp 220.342
+            </div>
+            <div style="font-size: 0.75rem; color: var(--gray-500); margin-top: 0.2rem;">
+              *Termasuk 3 digit kode unik verifikasi otomatis
+            </div>
+
+            <div class="simulation-trigger-box">
+              <div style="font-size: 0.78rem; color: #166534; font-weight: 600; margin-bottom: 0.4rem;">
+                🛠️ Tombol Reviewer / Sandbox Demo:
+              </div>
+              <button id="btn-sim-pay-success" class="btn-primary" style="background: #10b981; font-size: 0.85rem; padding: 0.55rem 1rem;">
+                ⚡ Simulasikan Pembayaran Berhasil
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Digital Receipt / Invoice State -->
+        <div id="order-step-receipt" class="hidden">
+          <div class="receipt-box">
+            <div class="receipt-icon-success">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <h3 style="font-size: 1.3rem; color: var(--gray-900); font-weight: 800;">Pemesanan Berhasil!</h3>
+            <p style="font-size: 0.85rem; color: var(--gray-500); margin-top: 0.25rem;">
+              Data langganan Anda telah tercatat ke antrian instalasi tim lapangan.
+            </p>
+
+            <table class="receipt-details-table">
+              <tr>
+                <td>No. Invoice:</td>
+                <td id="receipt-inv">-</td>
+              </tr>
+              <tr>
+                <td>Nama Pelanggan:</td>
+                <td id="receipt-name">-</td>
+              </tr>
+              <tr>
+                <td>Paket Internet:</td>
+                <td id="receipt-pkg">-</td>
+              </tr>
+              <tr>
+                <td>Total Tagihan:</td>
+                <td id="receipt-total" style="color: var(--primary);">-</td>
+              </tr>
+              <tr>
+                <td>Metode:</td>
+                <td id="receipt-method">-</td>
+              </tr>
+              <tr>
+                <td>Status:</td>
+                <td><span id="receipt-status" style="color: #10b981; font-weight: 700;">LUNAS (PAID)</span></td>
+              </tr>
+            </table>
+
+            <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1.25rem;">
+              <button id="btn-send-receipt-wa" class="btn-primary" style="background: #15803d;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                <span>Kirim Bukti ke WhatsApp Admin</span>
+              </button>
+
+              <button onclick="window.print()" class="btn-outline">
+                🖨️ Cetak / Simpan PDF Invoice
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       7. SIMULATED STATUS MODAL (RouterOS Active Session Dashboard)
+       ====================================================================== -->
+  <div id="status-modal" class="modal-overlay">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">Status Koneksi MikroTik Hotspot</h3>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 1rem;">
+          <div style="width: 12px; height: 12px; border-radius: 50%; background: #10b981;"></div>
+          <span style="font-weight: 700; color: #10b981;">Terhubung ke Internet</span>
+        </div>
+
+        <div class="status-stats-grid">
+          <div class="status-stat-item">
+            <div class="status-stat-label">Pengguna</div>
+            <div class="status-stat-val" id="status-username">demo</div>
+          </div>
+          <div class="status-stat-item">
+            <div class="status-stat-label">Profil Sesi</div>
+            <div class="status-stat-val" id="status-profile">Member Bulanan</div>
+          </div>
+          <div class="status-stat-item">
+            <div class="status-stat-label">Alamat IP</div>
+            <div class="status-stat-val" id="status-ip">192.168.88.245</div>
+          </div>
+          <div class="status-stat-item">
+            <div class="status-stat-label">Waktu Online</div>
+            <div class="status-stat-val" id="status-uptime">00:02:14</div>
+          </div>
+        </div>
+
+        <div class="status-stat-item" style="margin-bottom: 1.25rem;">
+          <div class="status-stat-label">Pemakaian Kuota / Data (Live Counter)</div>
+          <div class="status-stat-val" id="status-traffic" style="color: var(--primary);">
+            ↓ 145.2 MB / ↑ 34.1 MB
+          </div>
+        </div>
+
+        <button id="btn-sim-logout" class="btn-outline" style="width: 100%; border-color: var(--danger); color: var(--danger);">
+          Putus Sesi (Logout Hotspot)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       8. FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+            <div class="brand-icon" style="width: 32px; height: 32px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <h3 style="margin-bottom: 0;">NetRumah Fiber</h3>
+          </div>
+          <p style="font-size: 0.85rem; line-height: 1.6; margin-bottom: 1rem;">
+            Penyedia infrastruktur jaringan internet fiber optic dan hotspot RT/RW Net modern dengan kecepatan tinggi, latensi rendah, dan pelayanan ramah warga.
+          </p>
+          <div style="font-size: 0.825rem;">
+            📞 Bantuan Cepat: <a href="https://wa.me/6281234567890" class="cs-phone-link" style="color: #60a5fa; font-weight: 600;">+62 812-3456-7890</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Jangkauan Area Kami</h4>
+          <ul>
+            <li>Griya Asri Cluster 1 & 2</li>
+            <li>Perum Grand Harmoni Indah</li>
+            <li>Kawasan Ruko Pertokoan Blok A-D</li>
+            <li>Area Balai Warga & Pujasera</li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Pusat Bantuan & Syarat</h4>
+          <ul>
+            <li><a href="#login-form">Login Portal Hotspot</a></li>
+            <li><a href="#paket">Pilihan Paket Fiber</a></li>
+            <li><a href="#voucher">Beli Voucher Harian</a></li>
+            <li><a href="https://wa.me/6281234567890" target="_blank">Hubungi Teknisi Lapangan</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 NetRumah Fiber. Hotspot Captive Portal Engine compatible with MikroTik RouterOS.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

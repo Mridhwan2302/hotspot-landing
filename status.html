@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="pragma" content="no-cache" />
+  <meta http-equiv="expires" content="-1" />
+  <title>Status Koneksi Hotspot - NetRumah Fiber</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script>
+    $(if advert-pending == 'yes')
+      var popup = '';
+      function focusAdvert() {
+        if (window.focus) popup.focus();
+      }
+      function openAdvert() {
+        popup = open('$(link-advert)', 'hotspot_advert', '');
+        setTimeout("focusAdvert()", 1000);
+      }
+    $(endif)
+    function openLogout() {
+      if (window.name != 'hotspot_status') return true;
+      open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=280,height=250');
+      window.close();
+      return false;
+    }
+  </script>
+</head>
+<body $(if advert-pending == 'yes') onLoad="openAdvert()" $(endif)>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="status.html" class="brand-logo">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M1.42 9a16 16 0 0 1 21.16 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg>
+          </div>
+          <div class="brand-text">NetRumah<span>Fiber</span></div>
+        </a>
+        <div class="header-status-badge">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+          <span>Online / Terhubung</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main style="padding: 2.5rem 0; flex-grow: 1;">
+    <div class="container" style="max-width: 600px;">
+      
+      <div class="status-card">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+          <div style="width: 54px; height: 54px; background: #dcfce7; color: #10b981; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <h2 style="font-size: 1.4rem; color: var(--gray-900);">Status Sesi Hotspot Aktif</h2>
+          <p style="font-size: 0.85rem; color: var(--gray-500);">Perangkat Anda saat ini terhubung ke jaringan internet kami.</p>
+        </div>
+
+        <div class="status-stats-grid">
+          <div class="status-stat-item">
+            <div class="status-stat-label">Username Pelanggan</div>
+            <div class="status-stat-val">$(username)</div>
+          </div>
+          <div class="status-stat-item">
+            <div class="status-stat-label">Alamat IP</div>
+            <div class="status-stat-val">$(ip)</div>
+          </div>
+          <div class="status-stat-item">
+            <div class="status-stat-label">Alamat MAC</div>
+            <div class="status-stat-val" style="font-size: 0.9rem;">$(mac)</div>
+          </div>
+          <div class="status-stat-item">
+            <div class="status-stat-label">Waktu Terhubung</div>
+            <div class="status-stat-val">$(uptime)</div>
+          </div>
+        </div>
+
+        <div class="status-stat-item" style="margin-bottom: 1.5rem;">
+          <div class="status-stat-label">Data Terkirim / Diterima</div>
+          <div class="status-stat-val" style="color: var(--primary);">
+            ↓ $(bytes-out-nice) / ↑ $(bytes-in-nice)
+          </div>
+        </div>
+
+        $(if session-time-left)
+        <div class="status-stat-item" style="margin-bottom: 1.5rem; background: #fffbeb; border-color: #fde68a;">
+          <div class="status-stat-label" style="color: #92400e;">Sisa Waktu Sesi</div>
+          <div class="status-stat-val" style="color: #b45309;">$(session-time-left)</div>
+        </div>
+        $(endif)
+
+        <form action="$(link-logout)" name="logout" onSubmit="return openLogout()">
+          <button type="submit" class="btn-primary" style="background: #ef4444; width: 100%;">
+            Putus Sesi Internet (Logout)
+          </button>
+        </form>
+      </div>
+
+      <!-- Upgrade / Promo Banner inside status page -->
+      <div style="background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 1.25rem; text-align: center; box-shadow: var(--shadow-sm);">
+        <h4 style="font-size: 1rem; color: var(--gray-900); margin-bottom: 0.35rem;">Ingin Internet Fiber Tanpa Login Berkala?</h4>
+        <p style="font-size: 0.825rem; color: var(--gray-600); margin-bottom: 0.85rem;">
+          Pasang kabel fiber optik langsung ke dalam rumah Anda. Mulai Rp 150.000/bln True Unlimited.
+        </p>
+        <a href="login.html#paket" class="btn-outline" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
+          Lihat Paket Bulanan Rumah
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" style="padding: 1.5rem 0;">
+    <div class="container text-center" style="font-size: 0.8rem;">
+      <p>&copy; 2026 NetRumah Fiber • Layanan Internet & Hotspot RT/RW Net</p>
+    </div>
+  </footer>
+
+</body>
+</html>
