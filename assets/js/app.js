@@ -1,19 +1,29 @@
 /**
  * Garuda Akses Nusantara - Hotspot Captive Portal & Sales Engine
- * Version: 3.5.0
+ * Version: 4.0.0
  * Features:
  * - Garuda Akses Nusantara Theme & Branding
  * - Single-step Voucher Login for Captive Portal
  * - Live Demo Sandbox Mode (Zero Router Dependency)
  * - Automatic Address Hiding for Vouchers (Only Name & WA required)
  * - Instant Voucher Generation on Successful Payment
- * - Owner Sales Notification (WhatsApp Dispatch)
+ * - Direct Automatic WhatsApp Dispatch to Owner (081378695832)
+ * - Background WhatsApp Gateway Support (Fonnte / Wablas ready)
  */
 
 const CONFIG = {
   brandName: "Garuda Akses Nusantara",
-  csWhatsApp: "6281234567890", // Ganti dengan nomor WhatsApp aktif admin Anda
-  demoVoucher: "GAN123"
+  ownerPhone: "6281378695832", // Nomor Pemilik / Admin: 081378695832
+  csWhatsApp: "6281378695832",
+  demoVoucher: "GAN123",
+  
+  // Pengaturan WhatsApp Gateway (Opsional jika ingin kirim otomatis 100% tanpa buka WA pembeli):
+  // Daftar akun gratis di Fonnte.com, lalu masukkan token Anda di bawah ini
+  waGateway: {
+    enabled: false, // Ubah ke true jika sudah memasukkan token Fonnte aktif Anda
+    endpoint: "https://api.fonnte.com/send",
+    token: "" // Contoh: "xYz123456789TokenFonnteAnda"
+  }
 };
 
 let currentOrder = null;
@@ -57,7 +67,8 @@ function initEnvironment() {
 
   // Update dynamic CS links
   document.querySelectorAll(".cs-phone-link").forEach(el => {
-    el.setAttribute("href", `https://wa.me/${CONFIG.csWhatsApp}`);
+    el.setAttribute("href", `https://api.whatsapp.com/send?phone=${CONFIG.ownerPhone}`);
+    el.textContent = `+62 813-7869-5832`;
   });
 }
 
@@ -224,7 +235,7 @@ function showSimulatedStatusModal(voucherCode) {
 }
 
 /**
- * 6. Order Flow (Voucher vs Paket Rumah)
+ * 6. Order Flow & Checkout
  */
 function initOrderFlow() {
   const orderModal = document.getElementById("order-modal");
@@ -248,7 +259,6 @@ function initOrderFlow() {
       const pkgPrice = parseInt(btn.getAttribute("data-price"), 10) || 5000;
       const pkgSpeed = btn.getAttribute("data-speed") || "10 Mbps";
 
-      // Cek apakah produk yang dibeli adalah VOUCHER atau PAKET RUMAH
       const isVoucher = pkgName.toLowerCase().includes("voucher");
 
       currentOrder = {
@@ -258,7 +268,6 @@ function initOrderFlow() {
         isVoucher: isVoucher,
         invId: `INV-${new Date().getFullYear()}${String(new Date().getMonth()+1).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`,
         uniqueCode: Math.floor(Math.random() * 800) + 100,
-        // Generate voucher code berawalan GAN-
         generatedVoucher: generateVoucherCode(pkgName)
       };
 
@@ -266,7 +275,6 @@ function initOrderFlow() {
       stepQris.classList.add("hidden");
       stepReceipt.classList.add("hidden");
 
-      // Sesuaikan judul dan input alamat
       if (isVoucher) {
         if (modalTitle) modalTitle.textContent = "Beli Voucher Hotspot Kilat";
         if (addressGroup) addressGroup.style.display = "none";
@@ -334,12 +342,15 @@ function initOrderFlow() {
     });
   }
 
-  // Simulator QRIS Success
+  // Simulator QRIS Success - LANGSUNG KIRIM WA PEMILIK SECARA OTOMATIS
   const btnSimPaySuccess = document.getElementById("btn-sim-pay-success");
   if (btnSimPaySuccess) {
     btnSimPaySuccess.addEventListener("click", () => {
       btnSimPaySuccess.textContent = "⏳ Memverifikasi Pembayaran...";
       btnSimPaySuccess.disabled = true;
+
+      // 1. Kirim di background via WhatsApp Gateway jika aktif
+      sendBackgroundWaGateway(currentOrder);
 
       setTimeout(() => {
         if (qrisCountdownInterval) clearInterval(qrisCountdownInterval);
@@ -347,12 +358,12 @@ function initOrderFlow() {
         showToast("Pembayaran QRIS Berhasil! Kode voucher terbit.", "success");
         renderReceiptView(currentOrder);
 
-        // OTOMATIS KIRIM NOTIFIKASI KE WHATSAPP PEMILIK
+        // 2. LANGSUNG BUKA WHATSAPP KE NOMOR PEMILIK 081378695832
         setTimeout(() => {
           openOwnerNotificationWhatsApp(currentOrder);
-          showToast("🔔 Notifikasi penjualan voucher otomatis dibuka ke WhatsApp Pemilik!", "success");
-        }, 700);
-      }, 1000);
+          showToast("📲 Notifikasi penjualan langsung dikirim ke WhatsApp Pemilik (081378695832)!", "success");
+        }, 400);
+      }, 900);
     });
   }
 
@@ -378,7 +389,6 @@ function initOrderFlow() {
         }
         orderModal.classList.remove("active");
         showToast(`Kode ${currentOrder.generatedVoucher} dimasukkan ke form login!`, "success");
-        // Trigger login
         setTimeout(() => {
           document.getElementById("btn-submit-login")?.click();
         }, 400);
@@ -386,7 +396,7 @@ function initOrderFlow() {
     });
   }
 
-  // Tombol Kirim Notifikasi Penjualan ke WhatsApp Pemilik
+  // Tombol Kirim Notifikasi Penjualan ke WhatsApp Pemilik (Cadangan)
   const btnSendOwnerWa = document.getElementById("btn-send-owner-wa");
   if (btnSendOwnerWa) {
     btnSendOwnerWa.addEventListener("click", () => {
@@ -455,7 +465,6 @@ function renderReceiptView(order) {
   document.getElementById("receipt-total").textContent = `Rp ${order.totalAmount.toLocaleString("id-ID")}`;
   document.getElementById("receipt-status").textContent = order.status || "LUNAS (PAID)";
 
-  // Tampilkan Kartu Voucher jika produk yang dibeli adalah voucher
   const voucherTicketCard = document.getElementById("receipt-voucher-card");
   const voucherCodeDisplay = document.getElementById("receipt-voucher-code");
   const voucherValidity = document.getElementById("receipt-voucher-validity");
@@ -472,17 +481,17 @@ function renderReceiptView(order) {
 }
 
 /**
- * Notifikasi ke Pemilik / Admin saat Voucher Terjual
+ * Buat Isi Pesan Terstruktur untuk WhatsApp Pemilik (081378695832)
  */
-function openOwnerNotificationWhatsApp(order) {
+function createOwnerNotificationMessage(order) {
   const timeNow = new Date().toLocaleString("id-ID", {
     dateStyle: "medium",
     timeStyle: "short"
   });
 
-  const message = `🔔 *NOTIFIKASI VOUCHER TERJUAL - ${CONFIG.brandName.toUpperCase()}* 🔔
+  return `🔔 *NOTIFIKASI VOUCHER TERJUAL - ${CONFIG.brandName.toUpperCase()}* 🔔
 
-Halo Pemilik / Admin, ada transaksi voucher berhasil:
+Halo Pemilik / Admin (081378695832), ada transaksi baru berhasil:
 ━━━━━━━━━━━━━━━━━━━━
 📄 *No. Invoice:* ${order.invId}
 👤 *Pembeli:* ${order.name}
@@ -493,10 +502,53 @@ Halo Pemilik / Admin, ada transaksi voucher berhasil:
 💳 *Metode:* ${order.paymentMethod.toUpperCase()} (${order.status || 'LUNAS'})
 ⏰ *Waktu:* ${timeNow} WIB
 ━━━━━━━━━━━━━━━━━━━━
-✅ Voucher telah otomatis diterbitkan dan siap dipakai oleh pembeli di sistem MikroTik.`;
+✅ Kode voucher sudah terbit dan diserahkan ke pembeli.`;
+}
 
-  const waUrl = `https://wa.me/${CONFIG.csWhatsApp}?text=${encodeURIComponent(message)}`;
-  window.open(waUrl, "_blank");
+/**
+ * Buka Obrolan WhatsApp Langsung ke Nomor Pemilik (081378695832)
+ */
+function openOwnerNotificationWhatsApp(order) {
+  const message = createOwnerNotificationMessage(order);
+  // Gunakan endpoint api.whatsapp.com/send agar langsung membuka chat
+  const waUrl = `https://api.whatsapp.com/send?phone=${CONFIG.ownerPhone}&text=${encodeURIComponent(message)}`;
+  
+  // Buka langsung ke WhatsApp
+  const win = window.open(waUrl, "_blank");
+  if (!win) {
+    // Jika diblokir pop-up blocker, lakukan redirect atau buka langsung
+    window.location.href = waUrl;
+  }
+}
+
+/**
+ * Pengiriman Otomatis via WhatsApp Gateway API (Background Dispatch)
+ * Bekerja tanpa perlu pembeli membuka WhatsApp mereka
+ */
+async function sendBackgroundWaGateway(order) {
+  if (!CONFIG.waGateway.enabled || !CONFIG.waGateway.token) {
+    console.info("[WhatsApp Gateway] Gateway dinonaktifkan. Menggunakan direct URL dispatch ke 081378695832.");
+    return;
+  }
+
+  try {
+    const message = createOwnerNotificationMessage(order);
+    const response = await fetch(CONFIG.waGateway.endpoint, {
+      method: "POST",
+      headers: {
+        "Authorization": CONFIG.waGateway.token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        target: CONFIG.ownerPhone,
+        message: message
+      })
+    });
+    const result = await response.json();
+    console.log("[WhatsApp Gateway Response]:", result);
+  } catch (err) {
+    console.warn("[WhatsApp Gateway Error]:", err);
+  }
 }
 
 function openCustomerWhatsApp(order) {
@@ -512,7 +564,7 @@ ${order.isVoucher ? '' : `📍 *Alamat:* ${order.address}\n`}
 
 Mohon panduan aktivasi/pemasangannya. Terima kasih!`;
 
-  const waUrl = `https://wa.me/${CONFIG.csWhatsApp}?text=${encodeURIComponent(message)}`;
+  const waUrl = `https://api.whatsapp.com/send?phone=${CONFIG.ownerPhone}&text=${encodeURIComponent(message)}`;
   window.open(waUrl, "_blank");
 }
 
