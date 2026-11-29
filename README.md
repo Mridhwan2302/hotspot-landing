@@ -1,8 +1,11 @@
-# NetRumah Fiber - MikroTik Hotspot & Commercial Landing Page
+# Garuda Akses Nusantara - MikroTik Hotspot & Voucher Engine
 
-Sistem landing page portal hotspot MikroTik modern, ringan, responsif (mobile-first), dan mandiri (*zero-dependency*). Halaman ini berfungsi ganda: sebagai gerbang autentikasi Captive Portal MikroTik dan sebagai media pemasaran/penjualan paket internet bulanan rumah serta voucher instan.
+Sistem landing page portal hotspot MikroTik modern, ultra-responsif (*mobile-first*), mandiri (*zero-dependency*), dan terintegrasi dengan **WhatsApp Gateway Fonnte** serta simulasi checkout QRIS otomatis.
 
-Dilengkapi dengan **Smart Live Demo Mode (Sandbox)** yang aktif secara otomatis saat dibuka di browser biasa (GitHub Pages, Vercel, Netlify, atau localhost) tanpa memerlukan router fisik MikroTik.
+Halaman ini berfungsi ganda:
+1. **Captive Portal MikroTik (Mode Voucher):** Autentikasi kilat untuk pengguna HP/laptop di jaringan hotspot.
+2. **Komersial & Pemasaran:** Akuisisi pelanggan pasang baru internet fiber rumahan (True Unlimited) & penjualan voucher instan.
+3. **Otomatisasi Notifikasi WhatsApp:** Ketika voucher terbeli, sistem otomatis mengirimkan notifikasi penjualan ke WhatsApp Pemilik (`081378695832`) dan tiket voucher ke pembeli via Fonnte API Gateway.
 
 ---
 
@@ -10,124 +13,87 @@ Dilengkapi dengan **Smart Live Demo Mode (Sandbox)** yang aktif secara otomatis 
 
 ```text
 hotspot/
-├── index.html           # File entry redirect untuk hosting publik (Vercel/GitHub Pages)
+├── index.html           # File entry redirect untuk hosting publik Vercel
 ├── login.html           # Landing page utama & form login hotspot MikroTik
-├── status.html          # Halaman dashboard sesi aktif MikroTik (uptime, bytes in/out)
-├── logout.html          # Halaman konfirmasi setelah pengguna memutuskan sesi (logout)
-├── README.md            # Dokumentasi lengkap & petunjuk instalasi
+├── status.html          # Dashboard status sesi aktif pelanggan
+├── logout.html          # Halaman konfirmasi pemutusan sesi hotspot
+├── README.md            # Dokumentasi lengkap & petunjuk integrasi
+├── api/
+│   └── send-wa.js       # Vercel Serverless Function (Backend aman untuk Fonnte API)
 └── assets/
     ├── css/
-    │   └── style.css    # Stylesheet modern, responsif, zero-dependency
-    └── js/
-        └── app.js       # Logika Captive Portal, Live Demo Sandbox, QRIS & WhatsApp
+    │   └── style.css    # Stylesheet Garuda Red ultra-responsif mobile-first
+    ├── js/
+    │   └── app.js       # Engine Captive Portal, Live Demo, QRIS, & Fonnte Dispatcher
+    └── img/
+        ├── logo.svg     # Logo vector SVG Garuda Akses Nusantara (Latar Terang)
+        ├── logo-white.svg # Logo vector SVG Garuda Akses Nusantara (Latar Gelap)
+        └── logo.png     # Logo raster PNG transparan
 ```
 
 ---
 
-## ⚡ Fitur Utama
+## 🚀 Cara Mengaktifkan WhatsApp Otomatis (Fonnte API Gateway)
 
-1. **Kompatibilitas Penuh MikroTik RouterOS:**
-   - Menggunakan tag standar MikroTik: `$(link-login-only)`, `$(link-orig)`, `$(username)`, `$(error)`, `$(ip)`, `$(mac)`, `$(uptime)`, `$(bytes-in-nice)`, dll.
-   - Mendukung metode login Akun Member (Username + Password) dan Kode Voucher (auto-sync).
+Sistem sudah dilengkapi endpoint backend `/api/send-wa.js` yang berjalan di Vercel. Untuk membuat pengiriman WhatsApp **100% otomatis di latar belakang**:
 
-2. **Katalog Paket Internet Bulanan Rumah:**
-   - **Home Lite (10 Mbps)**: Rp 150.000 / bulan (Hemat, 1-3 perangkat).
-   - **Home Family (20 Mbps)**: Rp 220.000 / bulan (Populer, streaming HD/4K, 4-7 perangkat).
-   - **Home Ultra Pro (50 Mbps)**: Rp 350.000 / bulan (Gaming rendah latensi, 10+ perangkat).
-   - Dilengkapi juga katalog voucher instan (1 Jam, 24 Jam, 7 Hari, 30 Hari).
+1. **Dapatkan Token Fonnte (Gratis):**
+   - Buka [fonnte.com](https://fonnte.com) dan buat akun gratis.
+   - Hubungkan nomor WhatsApp bot Anda dengan men-scan QR code di dashboard Fonnte.
+   - Salin **Token API** yang diberikan oleh Fonnte.
 
-3. **Alur Registrasi & Checkout Interaktif:**
-   - Modal pendaftaran dengan input Nama, WhatsApp, dan Alamat Rumah.
-   - Pilihan metode bayar:
-     - **QRIS Instant**: Tampilan QR code dinamis, nominal dengan digit unik, batas waktu hitung mundur 15 menit, dan tombol simulasi verifikasi otomatis.
-     - **WhatsApp Admin**: Generator pesan instan ke nomor WhatsApp admin dengan format pesanan rapi.
-     - **Virtual Account Bank**.
-   - Faktur digital (Digital Invoice/Receipt) yang dapat dicetak atau dikirimkan ke CS.
-
-4. **Smart Live Demo Sandbox:**
-   - Mendeteksi ketiadaan server RouterOS dan langsung menyalakan bar demo di bagian atas.
-   - Tersedia tombol cepat:
-     - `⚡ Kredensial Demo`: Mengisi otomatis username `demo` dan password `demo`.
-     - `⚠️ Tes Error Login`: Memunculkan pesan error otentikasi MikroTik secara visual.
-     - `🔄 Reset`: Mengembalikan kondisi form awal.
-   - Saat login demo berhasil, sistem menampilkan jendela simulasi sesi RouterOS lengkap dengan *live traffic counter*.
+2. **Pasang Token di Dashboard Vercel:**
+   - Buka proyek Anda di [vercel.com](https://vercel.com).
+   - Masuk ke menu **Settings** -> **Environment Variables**.
+   - Tambahkan variabel baru:
+     - **Key:** `FONNTE_TOKEN`
+     - **Value:** `(Tempelkan token dari Fonnte Anda)`
+   - Klik **Save**, lalu lakukan **Redeploy** (atau lakukan commit baru).
+   
+*Setelah token terpasang, setiap kali ada voucher yang terbeli, server Vercel akan otomatis menembakkan pesan WhatsApp resmi ke nomor pemilik `081378695832` dan ke WhatsApp pembeli secara instan!*
 
 ---
 
-## 🚀 Panduan Deploy Online (Untuk Reviewer)
+## 📶 Panduan Integrasi ke Router MikroTik Fisik
 
-### Pilihan 1: Deploy ke Vercel (Paling Cepat)
-1. Buat repositori baru di GitHub (misalnya: `mikrotik-hotspot-landing`).
-2. Jalankan perintah git pada folder proyek:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial commit hotspot landing page"
-   git branch -M main
-   git remote add origin https://github.com/<username-anda>/mikrotik-hotspot-landing.git
-   git push -u origin main
-   ```
-3. Buka [vercel.com](https://vercel.com), login, dan klik **"Add New"** -> **"Project"**.
-4. Import repositori GitHub Anda dan klik **"Deploy"** (tanpa perlu ubah build settings karena berbasis static HTML).
-5. URL publik aktif dalam beberapa detik (contoh: `https://mikrotik-hotspot-landing.vercel.app`).
-
-### Pilihan 2: Deploy ke GitHub Pages (Gratis)
-1. Push proyek ke repositori GitHub seperti langkah di atas.
-2. Masuk ke halaman repositori di GitHub, pilih tab **Settings** -> **Pages**.
-3. Pada bagian *Build and deployment*, pilih sumber: **Deploy from a branch**.
-4. Pilih branch `main` dan folder `/ (root)`, lalu klik **Save**.
-5. Tunggu sekitar 1-2 menit hingga tautan aktif di: `https://<username>.github.io/<nama-repo>/`.
-
-### Pilihan 3: Deploy ke Netlify (Drag and Drop)
-1. Buka [app.netlify.com/drop](https://app.netlify.com/drop).
-2. Seret (*drag and drop*) seluruh folder `hotspot` ke area upload browser.
-3. Halaman langsung online seketika dengan domain acak yang bisa diubah.
-
----
-
-## 🔧 Panduan Integrasi ke Router MikroTik
-
-Bila ingin diterapkan ke perangkat MikroTik fisik:
+Jika file ini dipasang langsung ke dalam routerboard MikroTik Anda:
 
 1. **Upload File ke Router:**
    - Buka aplikasi **Winbox** dan login ke MikroTik Anda.
-   - Buka menu **Files**.
-   - Tarik (*drag & drop*) seluruh isi folder proyek ke dalam direktori hotspot router (biasanya direktori `flash/hotspot` atau `hotspot`).
+   - Masuk ke menu **Files**.
+   - Tarik (*drag & drop*) seluruh file (`login.html`, `status.html`, `logout.html`, folder `assets/`, dan file terkait) ke dalam folder `hotspot` (atau `flash/hotspot`).
 
-2. **Konfigurasi Server Profile Hotspot:**
-   - Buka menu **IP** -> **Hotspot** -> tab **Server Profiles**.
-   - Buka profil hotspot yang aktif (misal `hsprof1`).
-   - Pastikan **HTML Directory** diarahkan ke folder yang baru di-upload (misal `hotspot`).
-   - Pada tab **Login**, centang metode **HTTP PAP** dan/atau **HTTP CHAP**.
-
-3. **Pengaturan Walled Garden (Bypass Domain Sebelum Login):**
-   Agar tombol WhatsApp dan aset online tetap dapat diakses pengunjung sebelum mereka login, tambahkan domain bypass di **IP** -> **Hotspot** -> tab **Walled Garden**:
+2. **Pengaturan Walled Garden (Bypass Domain Sebelum Login):**
+   Pengguna di hotspot belum login, sehingga router MikroTik akan memblokir akses keluar secara default. Agar sistem dapat memanggil server notifikasi dan scan QRIS, tambahkan aturan bypass di **IP** -> **Hotspot** -> tab **Walled Garden** (atau via Terminal Winbox):
    ```routeros
    /ip hotspot walled-garden
+   add dst-host=api.fonnte.com
+   add dst-host=*.fonnte.com
+   add dst-host=*.vercel.app
+   add dst-host=wa.me
    add dst-host=*.whatsapp.com
    add dst-host=*.whatsapp.net
-   add dst-host=wa.me
-   add dst-host=*.api.whatsapp.com
+   add dst-host=api.whatsapp.com
    ```
-   *Catatan: Seluruh file CSS, JavaScript, dan SVG di dalam template ini bersifat mandiri (zero external dependencies) sehingga halaman login tetap tampil sempurna meskipun router dalam keadaan offline dari internet global.*
+
+3. **Pengaturan Server Profile Hotspot:**
+   - Buka menu **IP** -> **Hotspot** -> **Server Profiles**.
+   - Buka profil server Anda (misal `hsprof1`).
+   - Pada kolom **HTML Directory**, pilih folder yang baru di-upload (`hotspot`).
+   - Pada tab **Login**, pastikan opsi **HTTP PAP** telah dicentang.
 
 ---
 
-## 🛠️ Konfigurasi Kustomisasi Cepat
+## 🛠️ Konfigurasi Cepat
 
-Untuk menyesuaikan nama brand, nomor CS WhatsApp, atau data paket, Anda cukup mengubah variabel konfigurasi pada baris teratas file `assets/js/app.js`:
+Nomor telepon pemilik, branding, dan endpoint dapat disesuaikan pada file `assets/js/app.js`:
 
 ```javascript
 const CONFIG = {
-  brandName: "NetRumah Fiber",
-  tagline: "Internet Rumah Cepat, Stabil & Tanpa FUP",
-  csWhatsApp: "6281234567890", // Ganti dengan nomor WhatsApp aktif admin Anda
-  csEmail: "bantuan@netrumah.id",
-  coverageArea: "Perumahan Griya Asri & Sekitarnya",
-  demoCredentials: {
-    username: "demo",
-    password: "demo",
-    voucher: "VOUCHER10M"
-  }
+  brandName: "Garuda Akses Nusantara",
+  ownerPhone: "6281378695832", // Nomor Pemilik / Admin
+  csWhatsApp: "6281378695832",
+  demoVoucher: "GAN123",
+  vercelEndpoint: "https://hotspot-landing.vercel.app/api/send-wa"
 };
 ```

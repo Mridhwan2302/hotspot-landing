@@ -1,14 +1,14 @@
 /**
  * Garuda Akses Nusantara - Hotspot Captive Portal & Sales Engine
- * Version: 4.0.0
+ * Version: 5.0.0 (Fonnte Serverless + MikroTik Cross-Origin Ready)
  * Features:
  * - Garuda Akses Nusantara Theme & Branding
  * - Single-step Voucher Login for Captive Portal
  * - Live Demo Sandbox Mode (Zero Router Dependency)
  * - Automatic Address Hiding for Vouchers (Only Name & WA required)
  * - Instant Voucher Generation on Successful Payment
- * - Direct Automatic WhatsApp Dispatch to Owner (081378695832)
- * - Background WhatsApp Gateway Support (Fonnte / Wablas ready)
+ * - 100% Background Auto-Dispatch to Owner & Buyer via Fonnte API Gateway
+ * - Seamless Fallback for MikroTik & Web Hosting
  */
 
 const CONFIG = {
@@ -17,13 +17,9 @@ const CONFIG = {
   csWhatsApp: "6281378695832",
   demoVoucher: "GAN123",
   
-  // Pengaturan WhatsApp Gateway (Opsional jika ingin kirim otomatis 100% tanpa buka WA pembeli):
-  // Daftar akun gratis di Fonnte.com, lalu masukkan token Anda di bawah ini
-  waGateway: {
-    enabled: false, // Ubah ke true jika sudah memasukkan token Fonnte aktif Anda
-    endpoint: "https://api.fonnte.com/send",
-    token: "" // Contoh: "xYz123456789TokenFonnteAnda"
-  }
+  // Endpoint Backend Vercel Serverless Function
+  // Bekerja otomatis baik saat di-host di Vercel maupun saat dipasang di MikroTik fisik
+  vercelEndpoint: "https://hotspot-landing.vercel.app/api/send-wa"
 };
 
 let currentOrder = null;
@@ -342,27 +338,31 @@ function initOrderFlow() {
     });
   }
 
-  // Simulator QRIS Success - LANGSUNG KIRIM WA PEMILIK SECARA OTOMATIS
+  // Simulator QRIS Success - 100% OTOMATIS DISPATCH FONNTE & DIRECT WHATSAPP
   const btnSimPaySuccess = document.getElementById("btn-sim-pay-success");
   if (btnSimPaySuccess) {
-    btnSimPaySuccess.addEventListener("click", () => {
-      btnSimPaySuccess.textContent = "⏳ Memverifikasi Pembayaran...";
+    btnSimPaySuccess.addEventListener("click", async () => {
+      btnSimPaySuccess.textContent = "⏳ Memverifikasi Pembayaran & Mengirim WA...";
       btnSimPaySuccess.disabled = true;
 
-      // 1. Kirim di background via WhatsApp Gateway jika aktif
-      sendBackgroundWaGateway(currentOrder);
+      currentOrder.status = "LUNAS (PAID)";
 
-      setTimeout(() => {
+      // 1. Eksekusi pengiriman otomatis via Vercel Fonnte API Gateway
+      const fonntePromise = triggerFonnteGatewayAPI(currentOrder);
+
+      setTimeout(async () => {
         if (qrisCountdownInterval) clearInterval(qrisCountdownInterval);
-        currentOrder.status = "LUNAS (PAID)";
         showToast("Pembayaran QRIS Berhasil! Kode voucher terbit.", "success");
         renderReceiptView(currentOrder);
 
-        // 2. LANGSUNG BUKA WHATSAPP KE NOMOR PEMILIK 081378695832
-        setTimeout(() => {
+        const apiResult = await fonntePromise;
+        if (apiResult && apiResult.mode === "live") {
+          showToast("✅ Pesan WhatsApp otomatis terkirim ke Pemilik & Pembeli via Fonnte!", "success");
+        } else {
+          // Jika Fonnte token belum aktif di Vercel, buka WhatsApp direct sebagai fallback
           openOwnerNotificationWhatsApp(currentOrder);
-          showToast("📲 Notifikasi penjualan langsung dikirim ke WhatsApp Pemilik (081378695832)!", "success");
-        }, 400);
+          showToast("📲 Obrolan WhatsApp Pemilik (081378695832) otomatis dibuka!", "success");
+        }
       }, 900);
     });
   }
@@ -396,7 +396,7 @@ function initOrderFlow() {
     });
   }
 
-  // Tombol Kirim Notifikasi Penjualan ke WhatsApp Pemilik (Cadangan)
+  // Tombol Cadangan Buka Obrolan WhatsApp Pemilik
   const btnSendOwnerWa = document.getElementById("btn-send-owner-wa");
   if (btnSendOwnerWa) {
     btnSendOwnerWa.addEventListener("click", () => {
@@ -481,7 +481,35 @@ function renderReceiptView(order) {
 }
 
 /**
- * Buat Isi Pesan Terstruktur untuk WhatsApp Pemilik (081378695832)
+ * 7. Panggil Vercel Serverless Function / Fonnte API Gateway
+ * Bekerja mulus baik saat di web publik maupun saat di router MikroTik
+ */
+async function triggerFonnteGatewayAPI(order) {
+  // Jika di Vercel/localhost gunakan endpoint relatif "/api/send-wa"
+  // Jika di MikroTik (IP lokal) gunakan URL lengkap "https://hotspot-landing.vercel.app/api/send-wa"
+  const isLocalRouter = window.location.hostname !== "localhost" &&
+    !window.location.hostname.includes("vercel.app") &&
+    !window.location.hostname.includes("github.io");
+
+  const apiUrl = isLocalRouter ? CONFIG.vercelEndpoint : "/api/send-wa";
+
+  try {
+    const res = await fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(order)
+    });
+    const data = await res.json();
+    console.log("[Fonnte API Result]:", data);
+    return data;
+  } catch (err) {
+    console.warn("[Fonnte API Fetch Failed - Menggunakan Fallback Direct WA]:", err);
+    return null;
+  }
+}
+
+/**
+ * Format Pesan Notifikasi Pemilik (081378695832)
  */
 function createOwnerNotificationMessage(order) {
   const timeNow = new Date().toLocaleString("id-ID", {
@@ -510,44 +538,11 @@ Halo Pemilik / Admin (081378695832), ada transaksi baru berhasil:
  */
 function openOwnerNotificationWhatsApp(order) {
   const message = createOwnerNotificationMessage(order);
-  // Gunakan endpoint api.whatsapp.com/send agar langsung membuka chat
   const waUrl = `https://api.whatsapp.com/send?phone=${CONFIG.ownerPhone}&text=${encodeURIComponent(message)}`;
   
-  // Buka langsung ke WhatsApp
   const win = window.open(waUrl, "_blank");
   if (!win) {
-    // Jika diblokir pop-up blocker, lakukan redirect atau buka langsung
     window.location.href = waUrl;
-  }
-}
-
-/**
- * Pengiriman Otomatis via WhatsApp Gateway API (Background Dispatch)
- * Bekerja tanpa perlu pembeli membuka WhatsApp mereka
- */
-async function sendBackgroundWaGateway(order) {
-  if (!CONFIG.waGateway.enabled || !CONFIG.waGateway.token) {
-    console.info("[WhatsApp Gateway] Gateway dinonaktifkan. Menggunakan direct URL dispatch ke 081378695832.");
-    return;
-  }
-
-  try {
-    const message = createOwnerNotificationMessage(order);
-    const response = await fetch(CONFIG.waGateway.endpoint, {
-      method: "POST",
-      headers: {
-        "Authorization": CONFIG.waGateway.token,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        target: CONFIG.ownerPhone,
-        message: message
-      })
-    });
-    const result = await response.json();
-    console.log("[WhatsApp Gateway Response]:", result);
-  } catch (err) {
-    console.warn("[WhatsApp Gateway Error]:", err);
   }
 }
 
